@@ -1,0 +1,29 @@
+name: CI Pipeline - Kiem thu tu dong
+
+on:
+  push:
+    branches: [ main, "feat/*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-backend:
+    name: Run Jest Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+    steps:
+      - name: Lay ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Cai dat Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cai dat thu vien (npm install)
+        run: npm install
+
+      - name: Chay Unit Test & Do bao phu
+        run: npm test
